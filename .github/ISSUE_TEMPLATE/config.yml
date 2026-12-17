@@ -1,5 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
-  - name: Report a security vulnerability privately
-    url: https://github.com/tonyjurg/parasha-gematria-browser/security/advisories
-    about: Use private vulnerability reporting for security concerns.
+  - name: Documentation
+    url: https://tonyjurg.github.io/parasha-gematria-browser/info.html
+    about: Read the documentation before opening an issue.
+  - name: Repository
+    url: https://github.com/tonyjurg/parasha-gematria-browser/
+    about: View the project source, README, and examples.
