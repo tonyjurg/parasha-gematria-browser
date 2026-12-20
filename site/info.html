@@ -58,8 +58,11 @@
         <section id="search">
           <h2>Find connections</h2>
           <h3>Match a word or a number</h3>
-          <p>Click a word, or enter a non-negative whole number under <strong>Or look for a value</strong> and choose <strong>Find</strong>. For example, try <strong>26</strong> with the standard method. All searches stay within the selected Torah portion.</p>
+          <p>Click a word, or enter a non-negative whole number under <strong>Or look for a value</strong> and choose <strong>Find</strong>. For example, try <strong>26</strong> with the standard method. Matching passages are listed for the selected Torah portion.</p>
           <p><strong>Show matching</strong> chooses verses, sentences, clauses, or phrases as the result size. Each result contains at least one word with the requested value. This matches individual word values, not the summed value of the passage.</p>
+          <h3>Find a value across the Torah</h3>
+          <p>Expand <strong>Across the Torah</strong> under Explore connections. With Standard · Hechrechi, Whole word and As written · ketiv, the map shows every verse containing the selected number. Each tile represents a numbered portion. Its shade shows the highest verse TF-IDF there. Choose a tile to filter the ranked verses, then choose a verse to open its portion and focus the first matching word.</p>
+          <p>A verse scores higher when the value accounts for a larger share of its words or occurs in fewer Torah verses. The IDF beside the occurrence count measures that Torah-wide rarity. When you select a word, <strong>Only published links</strong> shows verses containing another occurrence linked to it. Both words must meet the dataset’s 0.50 cutoff before rounding. A repeated value can link two words in the same verse.</p>
           <h3>Find shared values within a passage</h3>
           <p>Choose <strong>Find shared values</strong> to find passages containing two or more word occurrences with the same value. A repeated occurrence of the same spelling counts. Enable <strong>Require different spellings</strong> to require at least two different normalized consonantal forms; in dictionary mode, this compares dictionary forms.</p>
           <p>Whole words count once, even when they consist of multiple BHSA parts. A whole word must fit completely inside a selected sentence, clause, or phrase to count there. Switch to <strong>Word part</strong> to examine a structure containing only part of an attached form. Empty readings and unavailable values are excluded from matches.</p>
