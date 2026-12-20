@@ -1,0 +1,55 @@
+.torah-map {
+  margin: 20px 0;
+  border: 1px solid #c5d9db;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.torah-map summary {
+  padding: 13px 15px;
+  background: #edf5f5;
+  border-radius: inherit;
+  color: var(--navy);
+  cursor: pointer;
+  font-weight: 650;
+}
+.torah-map summary::marker { color: var(--teal); }
+.torah-map summary span { float: right; color: var(--teal); font-size: .8em; }
+.map-body { padding: 16px; font-size: 13px; }
+.map-title { margin: 0; font: 22px/1.3 Georgia, serif; }
+.map-body .muted { margin: 4px 0 12px; }
+.map-note { margin: 12px 0; color: var(--muted); }
+.map-book { margin: 9px 0; }
+.map-book > span { display: block; margin-bottom: 3px; font-weight: 600; }
+.map-tiles { display: flex; flex-wrap: wrap; gap: 4px; }
+.map-tile {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 3px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.map-tile[data-level="0"] { background: #f1f3f3; color: #647278; opacity: 1; }
+.map-tile[data-level="1"] { background: #d3ebeb; color: #17464e; }
+.map-tile[data-level="2"] { background: #93c9c9; color: #153b43; }
+.map-tile[data-level="3"] { background: #217f83; color: white; }
+.map-tile[data-level="4"] { background: #114f59; color: white; }
+.map-tile:enabled:hover, .map-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--navy); text-decoration: underline; }
+.map-list-title { display: flex; align-items: baseline; justify-content: space-between; margin-top: 16px; }
+.map-result {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 8px 2px;
+  color: var(--teal);
+}
+.map-result-ref small { display: block; color: var(--muted); font-weight: 400; }
+.map-score { font-variant-numeric: tabular-nums; color: var(--navy); }
+.map-more { width: 100%; margin-top: 8px; }

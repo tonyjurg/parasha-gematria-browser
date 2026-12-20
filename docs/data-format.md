@@ -80,3 +80,11 @@ full-form bounds or unit membership raise `ValueError` with parasha and, where
 applicable, word/reading/unit context. Validation and compaction guards remain
 active under `python -O`; they do not rely on Python assertions. Regression
 tests exercise these rejection paths without loading source TF data.
+
+## Torah-wide verse index
+
+Run `python export_torah_map.py /path/to/gematria_TF` after exporting the portions, using a gematria checkout containing the four Torah features and their provenance manifest. The exporter checks the feature hashes and the browser's BHSA and gematria inputs. The derived files are distributed under CC BY-NC 4.0. Their source hashes and corpus totals are in `site/data/torah-map/source.json`.
+
+A lookup for a positive value loads only `site/data/torah-map/{value % 32}.json`. Its entry contains the verse count `df`, scaled `idf` and rows sorted by descending verse TF-IDF, with Torah order as the tiebreaker. Each row is `[portion, chapter, verse, tfidf, linked, occurrences]`. Divide IDF and TF-IDF by 1,000 for display.
+
+The linked flag comes from actual edge membership. For a selected word with this flag, all other flagged words of its value are neighbours. Its own verse appears among linked verses only if it contains another matching word. This encoding uses the complete equal-value groups in the published edge configuration. Scores below the edge cutoff remain available in the unfiltered map.

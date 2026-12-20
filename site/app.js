@@ -1,3 +1,4 @@
+import {createTorahMap} from './torah-map.js';
 import catalogue from './data/catalogue.js';
 import {expandDocument} from './data-codec.js';
 import {buildModel, findMatches, findRepeated, reference, structureRuns, shebanqUrl, parseSearchValue} from './core.js';
@@ -11,6 +12,30 @@ const notes = {
   katan_mispari:'Single digit: repeatedly reduce the standard whole total to one digit.'
 };
 const state = {data:null, model:null, page:0, mode:null, value:null, selected:null, results:[], shown:RESULT_PAGE, request:0};
+let pendingMapVerse = null;
+const updateMap = createTorahMap($('torah-map'), catalogue.parashot, target => {
+  if (state.data.id === target.id) {
+    showMapVerse(target);
+  } else {
+    $('parasha').value = String(target.id);
+    pendingMapVerse = target;
+    loadPortion();
+  }
+});
+
+function showMapVerse({chapter, verse, value}) {
+  const index = state.data.verses.findIndex(v => v.ref[1] === chapter && v.ref[2] === verse);
+  if (index < 0) throw Error('Missing Torah map verse');
+  const target = state.data.verses[index];
+  const token = target.words.map(slot => state.model.wordToken.get(slot)).find(t => t.value === value);
+  if (!token) throw Error('Missing Torah map word');
+  state.page = Math.floor(index / PAGE_SIZE);
+  selectToken(token.id, false);
+  const word = $(`verse-${target.id}`).querySelector(`button[data-token="${token.id}"]`);
+  word.focus({preventScroll:true});
+  word.scrollIntoView({block:'center'});
+}
+
 function node(tag, text, className) { const n=document.createElement(tag); if(text!==undefined)n.textContent=text; if(className)n.className=className; return n; }
 function option(value,label) { const n=node('option',label); n.value=value; return n; }
 function settings() { return {method:$('method').value,representation:$('representation').value,reading:$('reading').value}; }
@@ -82,6 +107,12 @@ function renderReader() {
   $('verse-jump').value=String(from);
 }
 function renderSelection(token) {
+  const ref = token && state.data.verses.find(v => v.id === token.verse)?.ref;
+  updateMap({
+    supported: state.model.method === 'hechrechi' && state.model.representation === 'full' && state.model.reading === 'ketiv',
+    value: state.mode === 'match' ? state.value : null,
+    source: ref ? {portion:state.data.id, chapter:ref[1], verse:ref[2]} : null
+  });
   $('selection').replaceChildren();
   if(token) {
     const line=node('p'); const hebrew=node('span',token.text,'chosen-word'); hebrew.lang='he'; hebrew.dir='rtl';line.append(hebrew,node('span',token.value??'—','chosen-value'));$('selection').append(line);
@@ -113,11 +144,11 @@ function search() {
   state.results=state.mode==='repeat'?findRepeated(state.model,$('unit').value,$('different').checked):state.mode==='match'?findMatches(state.model,state.value,$('unit').value):[];
   state.shown=RESULT_PAGE;renderResults();renderReader();
 }
-function selectToken(id) {
+function selectToken(id, scrollToPanel = true) {
   const token=state.model.tokens.find(t=>t.id===Number(id));if(!token)return;
   state.selected=token.words[0];state.value=token.value;state.mode='match';$('value').value=token.value??'';
   renderSelection(token);search();
-  if(window.innerWidth<761)$('search-title').scrollIntoView({behavior:'smooth',block:'start'});
+  if(scrollToPanel && window.innerWidth<761)$('search-title').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function recalculate() {
   if(!state.data)return;
@@ -141,12 +172,16 @@ async function loadPortion() {
     $('portion-stats').textContent=`Portion ${p.id} of 54 · ${p.verses} verses · ${p.words.toLocaleString()} BHSA word units`;
     $('verse-jump').replaceChildren(...data.verses.map((v,i)=>option(i,reference(v.ref))));
     recalculate();$('workspace').hidden=false;$('status').textContent='';
+    if (pendingMapVerse?.id === p.id && state.model.method === 'hechrechi' && state.model.representation === 'full' && state.model.reading === 'ketiv') {
+      showMapVerse(pendingMapVerse);
+    }
+    pendingMapVerse = null;
   } catch(error) {
     if(request!==state.request)return;
     $('status').textContent='';$('error').hidden=false;$('error-message').textContent=`Could not load ${p.name}. ${error.message}. Serve the site through a local or static web server; opening index.html as a file is not supported.`;
   }
 }
-$('parasha').addEventListener('change',loadPortion);$('retry').addEventListener('click',loadPortion);
+$('parasha').addEventListener('change',()=>{pendingMapVerse=null;loadPortion();});$('retry').addEventListener('click',loadPortion);
 for(const id of ['method','representation','reading'])$(id).addEventListener('change',recalculate);
 for(const id of ['unit','different'])$(id).addEventListener('change',()=>state.model&&search());
 $('show-values').addEventListener('change',()=>{if(state.model){renderReader();renderResults();}});

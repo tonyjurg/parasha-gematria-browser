@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/tonyjurg/gematria_TF",
+  "license": "CC BY-NC 4.0",
+  "bhsaCommit": "4db00e2157915495e1a4d3d57e41223df24775da",
+  "features": {
+    "gem_tfidf_hechrechi_full_ketiv_torah.tf": "f3371f1631658ec73c29ac557fc108458db361edce43ab79557cd6715784ae75",
+    "gem_idf_hechrechi_full_ketiv_torah.tf": "c971fe4141047d08a28ece082dda3ec45618c3096eeceaebee7361808d2e6064",
+    "gem_df_hechrechi_full_ketiv_torah.tf": "a501b0ef00404d10d0671b299d84f3df659a15d47bfba914e16b44d5c4a895a7",
+    "gem_match_hechrechi_full_ketiv_torah.tf": "9892c42450741738d25496a24f51cf68b678d8fdc7aa4d4053c54fe1fe088baa"
+  },
+  "summary": {
+    "documents": 5853,
+    "positiveValueNodes": 79886,
+    "distinctValues": 1033,
+    "qualifyingNodes": 15112,
+    "undirectedPairs": 267485,
+    "directedEdges": 534970,
+    "connectedNodes": 15016
+  }
+}

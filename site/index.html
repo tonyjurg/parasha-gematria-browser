@@ -8,6 +8,7 @@
   <meta name="description" content="Explore Hebrew gematria in all 54 Torah portions, with Text-Fabric data.">
   <link rel="icon" href="assets/logo-browser.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="gloss.css">
+  <link rel="stylesheet" href="torah-map.css">
 </head>
 <body>
 <a class="skip" href="#reader">Skip to the text</a>
@@ -36,6 +37,10 @@
       <div id="selection" class="selection"><p>Select any word in the text.</p><span class="selection-hint">Its value and matching passages will appear here.</span></div>
       <label class="unit-choice">Show matching<select id="unit"><option value="verse">Verses</option><option value="sentence">Sentences</option><option value="clause">Clauses</option><option value="phrase">Phrases</option></select></label>
       <form id="value-form" class="value-search"><label for="value">Or look for a value</label><div><input id="value" type="number" min="0" step="1" placeholder="e.g. 26" inputmode="numeric"><button>Find</button></div></form>
+      <details id="torah-map" class="torah-map">
+        <summary>Across the Torah <span>TF-IDF</span></summary>
+        <div class="map-body"></div>
+      </details>
       <div class="repeat-box"><h3>Shared values in one passage</h3><p>Find passages containing two or more words with the same gematria.</p><label class="check"><input id="different" type="checkbox"> Require different spellings</label><button id="repeated" class="primary">Find shared values</button></div>
       <div class="results-heading"><h3 id="results-title">Matching passages</h3><button id="clear" class="quiet">Clear</button></div>
       <p id="result-summary" class="muted" aria-live="polite">Choose a word or run a search.</p>
