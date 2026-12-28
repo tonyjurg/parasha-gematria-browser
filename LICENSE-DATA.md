@@ -1,6 +1,6 @@
 # Data license and attribution
 
-The JSON data files combine biblical text and linguistic structure from ETCBC BHSA 2021, gematria values from Tony Jurg’s gematria_TF, and parasha boundaries/names from Tony Jurg’s BHSaddons. The derived export is distributed under [Creative Commons Attribution–NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/).
+The JSON data files combine biblical text and linguistic structure from ETCBC [BHSA 2021](https://github.com/ETCBC/bhsa), gematria values from Tony Jurg’s [gematria_TF](https://github.com/tonyjurg/gematria_TF), and parasha boundaries/names from Tony Jurg’s [BHSaddons](https://github.com/tonyjurg/BHSaddons). The derived export is distributed under [Creative Commons Attribution–NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Credit the source projects and Tony Jurg; identify the revisions recorded in `source-lock.json` or the data catalogue and describe the transformation to per-parasha JSON. Observe the noncommercial restriction (see especialy the next section on the BHSA source data). The MIT license for new code does not override source data terms.
 
