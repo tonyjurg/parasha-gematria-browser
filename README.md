@@ -146,7 +146,8 @@ URL before uploading the site. Once deployment succeeds, submit
 to Google Search Console. The separate sitemap workflow also provides a
 downloadable artifact.
 
-## Responsible disclosure
+## AI assisted development
+
 This project was created with assistance from OpenAI Codex. The human maintainer remains responsible for reviewing, testing, and accepting all code and documentation changes.
 
 ## Attribution and licenses
